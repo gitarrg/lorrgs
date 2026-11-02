@@ -74,6 +74,13 @@ class PlayerLoader(ActorLoader):
 
         return _combine_queries(casts_query, auras_query, events_query, resurrection_query)
 
+    def extra_report_fields(self) -> str:
+        """The fight's talents, on the cast query. One ranked player means one copy of this."""
+        fight = self.actor.fight
+        if fight is None:
+            return ""
+        return f"combatant: events(fightIDs: [{fight.fight_id}], dataType: CombatantInfo, limit: 40) {{ data }}"
+
     ############################################################################
     #
     # Process
@@ -106,6 +113,16 @@ class PlayerLoader(ActorLoader):
         """
         self._set_source_id_from_events(events)
         return super().process_events(events)
+
+    def process_query_result(self, query: wcl.Query) -> None:
+        super().process_query_result(query)
+        if self.actor.source_id <= 0:
+            return
+        for row in query.report.combatant:
+            if row.sourceID != self.actor.source_id or not row.talentTree:
+                continue
+            self.actor.talents = {node.id: node.rank for node in row.talentTree}
+            return
 
     def process_event(self, event: wcl.ReportEvent) -> wcl.ReportEvent:
         spell_id = event.abilityGameID

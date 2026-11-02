@@ -63,7 +63,28 @@ class FakeWarcraftlogsClient:
             raise self.refused("You do not have permission to view this report.")
         if "characterRankings" in query:
             return RANKINGS
+        if "CombatantInfo" in query:
+            return {
+                "reportData": {
+                    "report": {
+                        "events": {"data": [{"type": "cast", "sourceID": 9, "timestamp": 1000, "abilityGameID": 1}]},
+                        "combatant": {"data": [{"sourceID": 9, "talentTree": [{"id": 100, "rank": 2}, {"id": 101}]}]},
+                    },
+                },
+            }
         return {"reportData": {"report": {"events": {"data": []}, "fights": []}}}
+
+
+class RecordingWarcraftlogsClient(FakeWarcraftlogsClient):
+    """Records every query string."""
+
+    def __init__(self, refused: type[Exception]) -> None:
+        super().__init__(refused)
+        self.queries: list[str] = []
+
+    async def query(self, query: str) -> dict[str, object]:
+        self.queries.append(query)
+        return await super().query(query)
 
 
 def _refresh(caplog: pytest.LogCaptureFixture, refused: type[Exception]) -> SpecRanking:
@@ -83,6 +104,7 @@ def test_refresh_drops_a_private_report_and_keeps_the_others(caplog: pytest.LogC
     ranking = _refresh(caplog, PrivateReportError)
 
     assert [report.report_id for report in ranking.reports] == [GOOD_REPORT]
+    assert ranking.players[0].talents == {100: 2, 101: 1}
     assert PRIVATE_REPORT in caplog.text
 
 
@@ -93,7 +115,7 @@ def test_refresh_drops_a_deleted_report_and_keeps_the_others(caplog: pytest.LogC
     assert PRIVATE_REPORT in caplog.text
 
 
-def test_refresh_drops_a_private_report_that_was_already_loaded(caplog: pytest.LogCaptureFixture) -> None:
+def test_refresh_keeps_an_already_loaded_report_without_querying_it() -> None:
     ranking = SpecRanking(
         game_version="retail",
         difficulty="mythic",
@@ -105,12 +127,14 @@ def test_refresh_drops_a_private_report_that_was_already_loaded(caplog: pytest.L
             _stored_report(PRIVATE_REPORT, fight_id=5, name="Skipped", amount=100),
         ],
     )
-    caplog.set_level(logging.WARNING, logger="Lorgs")
+    client = RecordingWarcraftlogsClient(PrivateReportError)
 
-    asyncio.run(SpecRankingLoader(ranking, RETAIL).load(client=FakeWarcraftlogsClient(PrivateReportError), limit=10))
+    asyncio.run(SpecRankingLoader(ranking, RETAIL).load(client=client, limit=10))
 
-    assert [report.report_id for report in ranking.reports] == [GOOD_REPORT]
-    assert PRIVATE_REPORT in caplog.text
+    assert [report.report_id for report in ranking.reports] == [GOOD_REPORT, PRIVATE_REPORT]
+    assert client.queries
+    assert all("includeCombatantInfo: false" in query for query in client.queries)
+    assert all(GOOD_REPORT not in query and PRIVATE_REPORT not in query for query in client.queries)
 
 
 def _stored_report(code: str, *, fight_id: int, name: str, amount: float) -> Report:
@@ -130,7 +154,7 @@ def _stored_report(code: str, *, fight_id: int, name: str, amount: float) -> Rep
                         casts=[Cast(spell_id=1, timestamp=1)],
                     ),
                 ],
-                boss=Boss(boss_slug="nekzali-the-soulcoiler"),
+                boss=Boss(boss_slug="nekzali-the-soulcoiler", casts=[Cast(spell_id=1, timestamp=1)]),
                 phases=[Phase(ts=1, phase_id=1)],
             ),
         ],

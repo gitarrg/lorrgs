@@ -105,12 +105,17 @@ async def main(game_version_name: str, spec_slug: str, boss_slug: str, repeats: 
         # per report, as a Refresh loads a new one: fight phases + the ranked player's casts
         costs = []
         for spec_report in reports[:repeats]:
-            costs.append(await measure(client, lambda r=spec_report: loader._load_report(r, game_data, client, None)))  # ruff: ignore[private-member-access]
+            costs.append(
+                await measure(
+                    client,
+                    lambda r=spec_report: loader._load_report(r, game_data, client, None),  # ruff: ignore[private-member-access]
+                ),
+            )
         report("report: phases + player", costs)
 
         # boss of the top fight: once per Refresh
         top_fight = reports[repeats].fights[0]
-        boss_cost = await measure(client, BossLoader(top_fight.boss, game_data).load)
+        boss_cost = await measure(client, BossLoader(top_fight.boss, game_data).load)  # ty: ignore[invalid-argument-type]
         report("boss (top fight)", [boss_cost])
 
         # the alternative: every event of the fight, unfiltered (other reports, so no cache helps)

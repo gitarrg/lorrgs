@@ -99,10 +99,15 @@ class ActorLoader(BaseLoader):
                 {{
                     events({fight.table_query_args}, filterExpression: "{sub_query}")
                         {{data}}
+                    {self.extra_report_fields()}
                 }}
             }}
         """,
         )
+
+    def extra_report_fields(self) -> str:  # ruff: ignore[no-self-use]
+        """More fields inside `report { ... }`, on the same query as the casts."""
+        return ""
 
     ############################################################################
     #

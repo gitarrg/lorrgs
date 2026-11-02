@@ -75,7 +75,7 @@ class SpecRankingLoader(BaseLoader):
                     specName: "{self.spec.name_slug_cap}"
                     metric: {self.ranking.metric}
                     difficulty: {self.ranking.raid_difficulty.value}
-                    includeCombatantInfo: {str(self.has_talents).lower()}
+                    includeCombatantInfo: false
                 )
             }}
         }}
@@ -126,24 +126,20 @@ class SpecRankingLoader(BaseLoader):
               always use that persons best parse)
 
         """
-        # build a map of old reports
-        old_players: dict[tuple[str, int, str], Player] = {}
-        for report in self.ranking.reports:
-            for fight in report.fights:
-                for player in fight.players:
-                    old_players[report.report_id, fight.fight_id, player.name] = player
+        # fights already stored are kept as they are
+        old_keys = {
+            (report.report_id, fight.fight_id, player.name)
+            for report in self.ranking.reports
+            for fight in report.fights
+            for player in fight.players
+        }
 
         # merge new rankings
         for ranking_data in rankings:
             report_data = ranking_data.report
 
             key = (report_data.code, report_data.fightID, ranking_data.name)
-
-            # check if the report has already been loaded
-            if old_player := old_players.get(key):
-                # backfill Talents without reloading the casts
-                if self.has_talents and ranking_data.talents:
-                    old_player.talents = talent_ranks(ranking_data.talents)
+            if key in old_keys:
                 continue
 
             # new ranking
@@ -235,7 +231,10 @@ class SpecRankingLoader(BaseLoader):
         client: WarcraftlogsClient,
         top_fight: Fight | None,
     ) -> str | None:
-        """Load one report. Return its id when Warcraft Logs refuses it."""
+        """Load one report. Return its id when Warcraft Logs refuses it.
+
+        A fight that already has its phases and casts is not queried.
+        """
         loaders: list[BaseLoader] = []
         for fight in report.fights:
             loaders.append(FightPhasesLoader(fight, game_data))
@@ -245,11 +244,11 @@ class SpecRankingLoader(BaseLoader):
                 loaders.append(PlayerLoader(player, game_data=game_data))
 
         loaders = [loader for loader in loaders if loader.needs_load()]
+        if not loaders:
+            return None
+
         try:
-            if loaders:
-                await asyncio.gather(*[loader.load(client=client) for loader in loaders])
-            else:
-                await client.query(f'reportData {{ report(code: "{report.report_id}") {{ code }} }}')
+            await asyncio.gather(*[loader.load(client=client) for loader in loaders])
         except (PrivateReportError, UnknownReportError):
             logger.warning("Skipping report %s during spec ranking refresh", report.report_id)
             return report.report_id
