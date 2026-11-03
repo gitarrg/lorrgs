@@ -224,8 +224,9 @@ class SpecRankingLoader(BaseLoader):
 
         self.ranking.updated = datetime.datetime.now(datetime.UTC)
 
-    @staticmethod
+    @classmethod
     async def _load_report(
+        cls,
         report: Report,
         game_data: GameData,
         client: WarcraftlogsClient,
@@ -243,12 +244,12 @@ class SpecRankingLoader(BaseLoader):
             for player in fight.players:
                 loaders.append(PlayerLoader(player, game_data=game_data))
 
-        loaders = [loader for loader in loaders if loader.needs_load()]
+        loaders = [loader for loader in loaders if loader.needs_load() and loader.get_query()]
         if not loaders:
             return None
 
         try:
-            await asyncio.gather(*[loader.load(client=client) for loader in loaders])
+            await cls.load_many(*loaders, client=client)
         except (PrivateReportError, UnknownReportError):
             logger.warning("Skipping report %s during spec ranking refresh", report.report_id)
             return report.report_id
