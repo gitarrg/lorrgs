@@ -1,6 +1,7 @@
 """Sylvestris Dusksong.
 
-Stormwraith starts immune (Elune's Grace), then Sylvestris becomes immune ~46s in.
+Phases (not added as spells): Stormwraith starts immune (Elune's Grace), Sylvestris becomes immune ~46s in,
+and Stormwraith gains Lightning Aura ~98s in.
 
 Drafted from the casts in the three top kills, e.g. https://www.warcraftlogs.com/reports/73wQDtZ6y89cqRPY?fight=85
 """
@@ -19,23 +20,6 @@ boss = SYLVESTRIS_DUSKSONG
 ################################################################################
 # Spells
 
-# Stormwraith takes 99% less damage
-boss.add_buff(
-    spell_id=1272804,
-    name="Elune's Grace",
-    duration=55,
-    color="rgb(240, 220, 120)",
-    icon="spell_holy_elunesgrace.jpg",
-)
-
-# Sylvestris takes 99% less damage
-boss.add_buff(
-    spell_id=1272794,
-    name="Elune's Grace",
-    duration=49,
-    color="rgb(240, 220, 120)",
-    icon="spell_holy_elunesgrace.jpg",
-)
 
 # arrows rain at a random player
 boss.add_cast(
@@ -67,14 +51,6 @@ boss.add_cast(
     ],
 )
 
-# Stormwraith: lightning at random nearby locations
-boss.add_buff(
-    spell_id=1307007,
-    name="Lightning Aura",
-    duration=120,
-    color="rgb(90, 190, 90)",
-    icon="spell_nature_lightning.jpg",
-)
 
 # bouncing arrow
 boss.add_cast(
