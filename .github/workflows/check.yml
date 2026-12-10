@@ -12,12 +12,13 @@ jobs:
 
       - uses: astral-sh/setup-uv@v7
 
-      - run: uv sync
+      - run: uv sync --group infra
 
       - run: uvx ruff check .
 
       - run: uvx ruff format --check .
 
-      - run: uvx pytest test
+      - run: uv run pytest test
         env:
           PYTHONPATH: "."
+          AWS_DEFAULT_REGION: eu-west-1

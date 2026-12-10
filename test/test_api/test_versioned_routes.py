@@ -17,7 +17,7 @@ def test_each_game_version_serves_its_own_data() -> None:
 
     assert len(slugs) == 2
     sizes = {path: len(found) for path, found in slugs.items()}
-    assert sizes == {"/api/retail/specs": 45, "/api/forever/specs": 27}
+    assert sizes == {"/api/retail/specs": 45, "/api/forever/specs": 29}
 
 
 @pytest.mark.skip(reason="Mists is disabled")

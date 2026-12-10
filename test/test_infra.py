@@ -1,10 +1,10 @@
 import pytest
 
 
-def test_planner_runs_at_minute_one_of_every_hour():
+def test_planner_runs_three_times_an_hour():
     from infra.stacks import PLANNER_CRON
 
-    assert PLANNER_CRON == "cron(1 * * * ? *)"
+    assert PLANNER_CRON == "cron(5,25,45 * * * ? *)"
 
 
 def test_builds_cron_is_daily():

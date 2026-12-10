@@ -3,6 +3,7 @@ import datetime
 import types
 
 from lorgs.models import ranking_status
+from lorgs.models.refresh_planner import POINTS_PER_REFRESH, POINTS_RESERVE
 from lorgs.models.task_payloads import SpecRankingPayload
 from lorrgs_sqs.task_handlers import plan_spec_rankings as handler
 
@@ -19,7 +20,10 @@ def _run(monkeypatch, *, last_modified, dirty, dry_run=False):
 
     class Client:
         async def get_rate_info(self):
-            return {"limitPerHour": 40 * 2 / 0.8, "pointsSpentThisHour": 0}  # budget: 2 Refreshes
+            return {
+                "limitPerHour": POINTS_PER_REFRESH * 2 / (1 - POINTS_RESERVE),
+                "pointsSpentThisHour": 0,
+            }  # budget: 2 Refreshes
 
     monkeypatch.setattr(handler.WarcraftlogsClient, "get_instance", lambda: Client())
     monkeypatch.setattr(
@@ -76,4 +80,4 @@ def test_dry_run_queues_nothing(monkeypatch):
 def test_logs_the_points_left_this_hour(monkeypatch, caplog):
     with caplog.at_level("INFO", logger="Lorgs"):
         _run(monkeypatch, last_modified={}, dirty={})
-    assert "wcl_points spent=0 limit=100 reset_in=0" in caplog.text
+    assert "wcl_points spent=0 limit=150 reset_in=0" in caplog.text

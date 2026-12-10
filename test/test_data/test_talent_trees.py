@@ -238,7 +238,10 @@ def test_holy_paladin_spot_check() -> None:
 def test_every_hero_tree_has_an_icon() -> None:
     icons = pathlib.Path(__file__).parents[2] / "lorrgs_assets" / "images" / "hero_trees"
     slugs = {
-        n["hero_tree_slug"] for tree in talent_trees.load_spec_trees("retail").values() for n in tree["nodes"] if n["hero_tree"]
+        n["hero_tree_slug"]
+        for tree in talent_trees.load_spec_trees("retail").values()
+        for n in tree["nodes"]
+        if n["hero_tree"]
     }
     assert len(slugs) == 41
     assert {p.stem for p in icons.glob("*.png")} == slugs

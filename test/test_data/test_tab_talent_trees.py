@@ -98,7 +98,15 @@ def test_nodes_know_their_tab_and_required_points(tmp_path: pathlib.Path) -> Non
         "tab": 0,
         "required_points": 0,
         "entries": [
-            {"id": 1010, "name": "Spell A", "spell_id": 111, "icon": "spell_frost_ring-of-frost.jpg", "index": 0, "passive": True, "entry_type": "spend_hex"}
+            {
+                "id": 1010,
+                "name": "Spell A",
+                "spell_id": 111,
+                "icon": "spell_frost_ring-of-frost.jpg",
+                "index": 0,
+                "passive": True,
+                "entry_type": "spend_hex",
+            }
         ],
     }
 

@@ -57,7 +57,9 @@ def _fix_position(value: int, median: float) -> int:
 
 
 def _tabs(
-    tree_nodes: dict[str, dict[str, str]], group_nodes: dict[str, set[str]], tab_groups: set[str],
+    tree_nodes: dict[str, dict[str, str]],
+    group_nodes: dict[str, set[str]],
+    tab_groups: set[str],
 ) -> list[set[str]]:
     """The nodes of each tab, left to right."""
     parent = {node_id: node_id for node_id in tree_nodes}
