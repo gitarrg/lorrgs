@@ -99,5 +99,25 @@ def test_resurrections_raise_when_the_fight_has_no_report(game_data: GameData) -
     assert player.resurrects == []
 
 
+@pytest.mark.parametrize("has_talents", [True, False])
+def test_combatant_info_only_for_game_versions_with_talents(has_talents: bool) -> None:
+    game_data = helpers.game_data_with()
+    helpers.game_version_with(game_data, has_talents=has_talents)
+    player = Player(source_id=10, name="Caster")
+    player.fight = _fight_in_report()
+
+    fields = PlayerLoader(player, game_data).extra_report_fields()
+
+    assert ("dataType: CombatantInfo" in fields) is has_talents
+
+
+def test_no_combatant_info_when_talents_are_known() -> None:
+    """User Report fights get talents from the Summary table already."""
+    player = Player(source_id=10, name="Caster", talents={100: 1})
+    player.fight = _fight_in_report()
+
+    assert PlayerLoader(player, helpers.game_data_with()).extra_report_fields() == ""
+
+
 if __name__ == "__main__":
     pytest.main(sys.argv)

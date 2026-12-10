@@ -146,8 +146,8 @@ def get_api_routes(*paths: str) -> dict[str, tuple[int, typing.Any]]:
     return asyncio.run(main())
 
 
-def game_version_with(game_data, name: str = "retail"):
+def game_version_with(game_data, name: str = "retail", **kwargs):
     """A Game Version around the given Game Data."""
     from lorgs.models.game_version import GameVersion
 
-    return GameVersion(name=name, title=name, wcl_game_version=1, data=game_data)
+    return GameVersion(name=name, title=name, wcl_game_version=1, data=game_data, **kwargs)

@@ -31,11 +31,6 @@ if typing.TYPE_CHECKING:
     from lorgs.models.wow_spec import WowSpec
 
 
-def talent_ranks(talents: list[wcl.CharacterRankingTalent]) -> dict[int, int]:
-    """Map each talent's node entry id to its rank."""
-    return {t.talentID: t.points for t in talents}
-
-
 class SpecRankingLoader(BaseLoader):
     """Loads spec ranking data and actor events from WarcraftLogs."""
 
@@ -47,7 +42,6 @@ class SpecRankingLoader(BaseLoader):
             )
         super().__init__(game_version.data)
         self.ranking = ranking
-        self.has_talents = game_version.has_talents
 
     @property
     def boss(self) -> RaidBoss:
@@ -97,8 +91,6 @@ class SpecRankingLoader(BaseLoader):
             total=ranking_data.amount,
             spec_slug=self.ranking.spec_slug,
         )
-        if self.has_talents and ranking_data.talents:
-            player.talents = talent_ranks(ranking_data.talents)
 
         boss = Boss(boss_slug=self.ranking.boss_slug)
 
