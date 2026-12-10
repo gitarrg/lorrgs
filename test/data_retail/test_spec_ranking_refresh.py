@@ -75,8 +75,18 @@ def _report_body(body: str) -> dict[str, object]:
             "fights": [{"id": -1, "phaseTransitions": [{"id": 3, "startTime": FIGHT_OFFSET + 180_000}]}],
             "events": {
                 "data": [
-                    {"type": "cast", "timestamp": FIGHT_OFFSET + 90_000, "abilityGameID": RITUAL_OF_AWAKENING, "sourceID": 1},
-                    {"type": "cast", "timestamp": FIGHT_OFFSET + 150_000, "abilityGameID": SOUL_TRANSFER, "sourceID": 1},
+                    {
+                        "type": "cast",
+                        "timestamp": FIGHT_OFFSET + 90_000,
+                        "abilityGameID": RITUAL_OF_AWAKENING,
+                        "sourceID": 1,
+                    },
+                    {
+                        "type": "cast",
+                        "timestamp": FIGHT_OFFSET + 150_000,
+                        "abilityGameID": SOUL_TRANSFER,
+                        "sourceID": 1,
+                    },
                 ],
             },
         }
