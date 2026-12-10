@@ -6,6 +6,7 @@ Reads S3's `LastModified` from the object listing instead of downloading each ra
 
 # IMPORT STANDARD LIBRARIES
 import argparse
+import operator
 import time
 
 # IMPORT LOCAL LIBRARIES
@@ -36,7 +37,7 @@ def main(game_version: GameVersion) -> None:
         objects.extend(page.get("Contents", []))
     duration = time.perf_counter() - start
 
-    objects.sort(key=lambda obj: obj["LastModified"])
+    objects.sort(key=operator.itemgetter("LastModified"))
     for obj in objects:
         last_modified = obj["LastModified"].isoformat(timespec="seconds")
 

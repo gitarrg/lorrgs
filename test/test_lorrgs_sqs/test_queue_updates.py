@@ -10,6 +10,7 @@ from unittest import mock
 import pytest
 
 from lorgs.data import FOREVER
+from lorgs.models import selectors
 
 
 @pytest.fixture(name="queue_updates")
@@ -48,5 +49,5 @@ def test_selection_is_limited_to_the_given_game_version(queue_updates) -> None:
         boss.full_name_slug for boss in FOREVER.data.bosses
     }
     assert {spec.full_name_slug for spec in queue_updates.select_specs(parser, args, FOREVER.data)} == {
-        spec.full_name_slug for spec in FOREVER.data.specs
+        spec.full_name_slug for spec in selectors.playable_specs(FOREVER.data)
     }

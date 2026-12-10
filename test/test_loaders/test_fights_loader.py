@@ -35,7 +35,9 @@ def _report(spec: WowSpec, *, loaded: bool, fight_ids=(1,)) -> Report:
         players = []
         if loaded:
             players = [
-                Player(source_id=sid, name=f"P{sid}", spec_slug=spec.full_name_slug, casts=[Cast(spell_id=1, timestamp=1)])
+                Player(
+                    source_id=sid, name=f"P{sid}", spec_slug=spec.full_name_slug, casts=[Cast(spell_id=1, timestamp=1)]
+                )
                 for sid in (1, 2)
             ]
         fights.append(Fight(fight_id=fight_id, start_time=START, players=players))

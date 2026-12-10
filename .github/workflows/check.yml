@@ -18,6 +18,6 @@ jobs:
 
       - run: uvx ruff format --check .
 
-      - run: uvx pytest test
+      - run: uv run pytest test
         env:
           PYTHONPATH: "."

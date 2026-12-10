@@ -71,7 +71,7 @@ async def get_spec_ranking(
     # Counted with CloudWatch Logs Insights (#130). Only cache misses reach the Lambda.
     logger.info(
         f"spec_ranking_view game_version={game_version.name} spec={spec_slug} boss={boss_slug} "
-        f"difficulty={difficulty} metric={metric} default_metric={metric == default_metric}"
+        f"difficulty={difficulty} metric={metric} default_metric={metric == default_metric}",
     )
 
     # shorter cache timeout for the start of the tier (where frequent changes happen).
