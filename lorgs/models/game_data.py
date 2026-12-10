@@ -21,6 +21,7 @@ from lorgs.models.wow_trinket import WowTrinket
 if typing.TYPE_CHECKING:
     from lorgs.models.difficulty import RaidDifficulty
     from lorgs.models.dungeon import Dungeon
+    from lorgs.models.game_version import GameVersion
     from lorgs.models.raid_boss import RaidBoss
     from lorgs.models.season import Season
     from lorgs.models.wow_class import WowClass
@@ -52,6 +53,8 @@ class GameData:  # ruff: ignore[too-many-public-methods]
         """The current season. The only one a Game Version holds."""
         self.extra_spells = spells or []
         """Spells that no Actor Type holds (yet)."""
+        self.game_version: GameVersion | None = None
+        """The Game Version that owns this Game Data. Set by the Game Version."""
 
         self.season.activate()
         self._link_back_references()

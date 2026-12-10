@@ -48,15 +48,31 @@ def test_missing_report_message_raises_unknown_report() -> None:
 
 
 def test_close_instance_closes_the_shared_session() -> None:
-    WarcraftlogsClient._instance = None
-
     async def _close() -> None:
         client = WarcraftlogsClient.get_instance()
+        assert WarcraftlogsClient.get_instance() is client
         await WarcraftlogsClient.close_instance()
         assert client.session.closed
-        assert WarcraftlogsClient._instance is None
+        assert WarcraftlogsClient.get_instance() is not client
+        await WarcraftlogsClient.close_instance()
 
     asyncio.run(_close())
+
+
+def test_each_event_loop_gets_its_own_client() -> None:
+    """The dev server runs local SQS tasks on another loop: an aiohttp session must not cross loops."""
+
+    async def _get() -> WarcraftlogsClient:
+        return WarcraftlogsClient.get_instance()
+
+    loop = asyncio.new_event_loop()
+    try:
+        first = loop.run_until_complete(_get())
+        assert asyncio.run(_get()) is not first
+        assert loop.run_until_complete(_get()) is first
+        loop.run_until_complete(WarcraftlogsClient.close_instance())
+    finally:
+        loop.close()
 
 
 def test_other_graphql_messages_raise_query_error_carrying_them() -> None:

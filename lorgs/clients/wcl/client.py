@@ -66,12 +66,24 @@ def _retry_delay(resp: aiohttp.ClientResponse, attempt: int) -> float:
 
 
 class BaseClient:
-    # reference used to provide a singelton interface.
-    _instance: typing.Self | None = None
+    # one instance per event loop: an aiohttp session only works on the loop it was made on
+    # (the dev server runs local SQS tasks on their own loop, next to uvicorn's)
+    _instances: typing.ClassVar[dict[asyncio.AbstractEventLoop | None, typing.Any]]
+
+    def __init_subclass__(cls, **kwargs: typing.Any) -> None:
+        super().__init_subclass__(**kwargs)
+        cls._instances = {}
+
+    @staticmethod
+    def _current_loop() -> asyncio.AbstractEventLoop | None:
+        try:
+            return asyncio.get_running_loop()
+        except RuntimeError:
+            return None
 
     @classmethod
     def get_instance(cls, *args: typing.Any, **kwargs: typing.Any) -> typing.Self:
-        """Get an instance of the Client.
+        """Get the instance of the Client for the running event loop.
 
         This is a singleton-style wrapper,
         which will return an existing instance, if there is one,
@@ -85,16 +97,20 @@ class BaseClient:
             <BaseClient> instance.
 
         """
-        if cls._instance is None:
+        loop = cls._current_loop()
+        # forget the clients of loops that are gone (eg.: earlier `asyncio.run` calls)
+        for old_loop in [old for old in cls._instances if old is not None and old.is_closed()]:
+            del cls._instances[old_loop]
+
+        if loop not in cls._instances:
             logger.debug(f"creating new {cls.__name__} Instance.")
-            cls._instance = cls(*args, **kwargs)
-        return cls._instance
+            cls._instances[loop] = cls(*args, **kwargs)
+        return cls._instances[loop]
 
     @classmethod
     async def close_instance(cls) -> None:
-        """Close and drop the shared client, if one was created."""
-        instance = cls._instance
-        cls._instance = None
+        """Close and drop the running loop's client, if one was created."""
+        instance = cls._instances.pop(cls._current_loop(), None)
         if instance is not None:
             await instance.close()
 

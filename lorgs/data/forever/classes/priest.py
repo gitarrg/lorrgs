@@ -62,9 +62,11 @@ PRIEST.add_spell(spell_id=19275, cooldown=180, duration=15, name="Feedback", ico
 # 1600 health over 10 sec. Being attacked cancels the effect. Lightwell lasts for 3 min or 5 charges.
 PRIEST.add_spell(spell_id=27871, cooldown=600, duration=180, name="Lightwell", icon="spell_holy_summonlightwell.jpg")
 
-# Talents: Discipline
+# Talents: Discipline, taken by Holy too (Warcraft Logs names it "Chakra", the Retail spell with this id)
 # When activated, reduces the Mana cost of your next spell by 100% and increases its critical effect chance by
 # 25% if it is a non-periodic spell and capable of a critical effect.
-PRIEST_DISCIPLINE.add_spell(spell_id=14751, cooldown=180, name="Inner Focus", icon="spell_frost_windwalkon.jpg")
+PRIEST.add_spell(spell_id=14751, cooldown=180, name="Inner Focus", icon="spell_frost_windwalkon.jpg")
+
+# Talents: Discipline
 # Infuses the target with power, increasing their spell damage and healing done by 20% for 15 sec.
 PRIEST_DISCIPLINE.add_spell(spell_id=10060, cooldown=180, duration=15, name="Power Infusion", icon="spell_holy_powerinfusion.jpg")

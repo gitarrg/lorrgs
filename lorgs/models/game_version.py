@@ -59,6 +59,9 @@ class GameVersion:
     updates_enabled: bool = False
     """Whether the Refresh Planner refreshes this Version's Spec Rankings. Keep in line with `infra/app.py`."""
 
+    def __post_init__(self) -> None:
+        self.data.game_version = self
+
     @property
     def difficulties(self) -> tuple[RaidDifficulty, ...]:
         """Difficulties we rank. The last entry is the default."""

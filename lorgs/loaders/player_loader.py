@@ -75,9 +75,16 @@ class PlayerLoader(ActorLoader):
         return _combine_queries(casts_query, auras_query, events_query, resurrection_query)
 
     def extra_report_fields(self) -> str:
-        """The fight's talents, on the cast query. One ranked player means one copy of this."""
+        """The fight's talents, on the cast query. One ranked player means one copy of this.
+
+        Skipped when the Game Version has no talents, or the player has them already
+        (User Report fights get them from the Summary table).
+        """
         fight = self.actor.fight
-        if fight is None:
+        if fight is None or self.actor.talents:
+            return ""
+        game_version = self.game_data.game_version
+        if game_version and not game_version.has_talents:
             return ""
         return f"combatant: events(fightIDs: [{fight.fight_id}], dataType: CombatantInfo, limit: 40) {{ data }}"
 

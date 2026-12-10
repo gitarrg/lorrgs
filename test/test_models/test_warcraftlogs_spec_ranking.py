@@ -98,9 +98,9 @@ def test_loader_rejects_a_ranking_of_another_game_version() -> None:
 #
 
 
-def _talent_loader(*, has_talents: bool) -> SpecRankingLoader:
+def _talent_loader() -> SpecRankingLoader:
     ranking = SpecRanking(game_version="retail", spec_slug="s", boss_slug="b", difficulty="mythic", metric="dps")
-    game_version = mock.MagicMock(has_talents=has_talents)
+    game_version = mock.MagicMock()
     game_version.name = "retail"
     return SpecRankingLoader(ranking, game_version)
 
@@ -120,42 +120,25 @@ def _ranking_data(talents: list[dict] | None = None) -> wcl.Query:
     return wcl.Query.model_validate({"worldData": {"encounter": {"characterRankings": {"rankings": [entry]}}}})
 
 
-def test_talents_are_stored_as_ranks_by_entry_id() -> None:
-    loader = _talent_loader(has_talents=True)
-    loader.process_query_result(
-        _ranking_data([{"talentID": 100, "points": 1}, {"talentID": 101, "points": 2}, {"talentID": 102}])
-    )
-
-    player = loader.ranking.players[0]
-    assert player.talents == {100: 1, 101: 2, 102: 1}
-    assert '"talents":{"100":1,"101":2,"102":1}' in player.model_dump_json(exclude_unset=True)
-
-
-def test_player_without_talents_has_none() -> None:
-    loader = _talent_loader(has_talents=True)
-    loader.process_query_result(_ranking_data())
-    assert loader.ranking.players[0].talents == {}
-
-
-def test_talents_are_skipped_without_game_version_support() -> None:
-    loader = _talent_loader(has_talents=False)
+def test_ranking_talents_are_not_stored() -> None:
+    """Talents come from CombatantInfo on the cast query (`PlayerLoader`), not from the rankings."""
+    loader = _talent_loader()
     loader.process_query_result(_ranking_data([{"talentID": 100, "points": 1}]))
     assert loader.ranking.players[0].talents == {}
 
 
 def test_rankings_query_omits_combatant_info() -> None:
-    for has_talents in (True, False):
-        loader = _talent_loader(has_talents=has_talents)
-        loader.game_data.get_boss.return_value = mock.MagicMock(id=1)
-        loader.game_data.get_spec.return_value = mock.MagicMock(**{
-            "wow_class.name_slug_cap": "C",
-            "name_slug_cap": "S",
-        })
-        assert "includeCombatantInfo: false" in loader.get_query()
+    loader = _talent_loader()
+    loader.game_data.get_boss.return_value = mock.MagicMock(id=1)
+    loader.game_data.get_spec.return_value = mock.MagicMock(**{
+        "wow_class.name_slug_cap": "C",
+        "name_slug_cap": "S",
+    })
+    assert "includeCombatantInfo: false" in loader.get_query()
 
 
 def test_refresh_leaves_a_stored_player_unchanged() -> None:
-    loader = _talent_loader(has_talents=True)
+    loader = _talent_loader()
     loader.process_query_result(_ranking_data())
     player = loader.ranking.players[0]
     player.casts = [mock.sentinel.cast]
