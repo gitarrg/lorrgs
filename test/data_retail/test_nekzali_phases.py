@@ -29,7 +29,7 @@ from lorgs.models.warcraftlogs_player import Player
 from lorgs.models.warcraftlogs_ranking import SpecRanking
 from lorgs.models.warcraftlogs_report import Report
 
-from ..helpers import game_data_with, game_version_with
+from ..helpers import aliased_slices, game_data_with, game_version_with
 
 
 def test_other_bosses_phases_are_unchanged() -> None:
@@ -178,6 +178,14 @@ class NekzaliWarcraftlogsClient:
         self.queries.append(query)
         if "characterRankings" in query:
             return _ranking_payload()
+        slices = aliased_slices(query)
+        if slices is not None:
+            return {
+                alias: _phases_and_casts()["reportData"]
+                if "phaseTransitions" in body
+                else {"report": {"events": {"data": []}, "fights": []}}
+                for alias, body in slices
+            }
         if "phaseTransitions" in query:
             return _phases_and_casts()
         return {"reportData": {"report": {"events": {"data": []}, "fights": []}}}

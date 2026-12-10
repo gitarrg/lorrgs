@@ -17,6 +17,20 @@ from .user import User
 from .zone import Zone
 
 
+class TalentTreeNode(BaseModel):
+    """One node from CombatantInfo `talentTree`. `id` is the node entry id."""
+
+    id: int
+    rank: int = 1
+
+
+class CombatantInfo(BaseModel):
+    """One combatant in a fight. Spec Ranking reads `talentTree` for the ranked player."""
+
+    sourceID: int = 0
+    talentTree: list[TalentTreeNode] = []
+
+
 class Report(BaseModel):
     """A single report uploaded by a player to a guild or personal logs."""
 
@@ -41,6 +55,9 @@ class Report(BaseModel):
     events: list[ReportEvent] = []
     """A set of report events, filterable via arguments like type, source, target, ability, etc."""
 
+    combatant: list[CombatantInfo] = []
+    """CombatantInfo for the fight, when the query asks for it. Same `events { data }` wrapper."""
+
     masterData: ReportMasterData | None = None
 
     fights: list[ReportFight] = []
@@ -52,6 +69,14 @@ class Report(BaseModel):
 
     guild: Guild | None = None
     """The guild that the report belongs to. If this is null, then the report was uploaded to the user's personal logs."""
+
+    @field_validator("combatant", mode="before")
+    @classmethod
+    def unwrap_combatant_data(cls, v: typing.Any) -> typing.Any:
+        """CombatantInfo comes back as `events { data }`, under whatever alias the query used."""
+        if isinstance(v, dict):
+            return v.get("data") or []
+        return v
 
     @field_validator("events", mode="before")
     @classmethod

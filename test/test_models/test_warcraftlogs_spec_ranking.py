@@ -143,7 +143,7 @@ def test_talents_are_skipped_without_game_version_support() -> None:
     assert loader.ranking.players[0].talents == {}
 
 
-def test_query_requests_combatant_info_only_with_talents() -> None:
+def test_rankings_query_omits_combatant_info() -> None:
     for has_talents in (True, False):
         loader = _talent_loader(has_talents=has_talents)
         loader.game_data.get_boss.return_value = mock.MagicMock(id=1)
@@ -151,19 +151,18 @@ def test_query_requests_combatant_info_only_with_talents() -> None:
             "wow_class.name_slug_cap": "C",
             "name_slug_cap": "S",
         })
-        assert f"includeCombatantInfo: {str(has_talents).lower()}" in loader.get_query()
+        assert "includeCombatantInfo: false" in loader.get_query()
 
 
-def test_refresh_backfills_talents_without_touching_casts() -> None:
+def test_refresh_leaves_a_stored_player_unchanged() -> None:
     loader = _talent_loader(has_talents=True)
-    loader.process_query_result(_ranking_data())  # stored before Talents existed
+    loader.process_query_result(_ranking_data())
     player = loader.ranking.players[0]
-    player.casts = [mock.sentinel.cast]  # stands in for already loaded casts
+    player.casts = [mock.sentinel.cast]
+    player.talents = {1: 1}
 
     loader.process_query_result(_ranking_data([{"talentID": 100, "points": 3}]))
 
-    assert len(loader.ranking.players) == 1
-    assert loader.ranking.players[0] is player
-    assert player.talents == {100: 3}
+    assert loader.ranking.players == [player]
+    assert player.talents == {1: 1}
     assert player.casts == [mock.sentinel.cast]
-    assert "talents" in player.model_fields_set

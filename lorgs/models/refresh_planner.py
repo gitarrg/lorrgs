@@ -19,7 +19,7 @@ POINTS_RESERVE = 0.2
 """Share of the hourly Warcraft Logs points kept for User Reports and manual refreshes."""
 
 POINTS_PER_REFRESH = 60
-"""Estimated cost of one Refresh (see `scripts/measure_wcl_points.py`).
+"""How many points one Refresh is counted as when sizing the hour.
 
 Each query, the minimum of the readings:
 

@@ -7,6 +7,52 @@ import typing
 ROOT = "./test/fixtures/"
 
 
+def aliased_slices(query: str) -> list[tuple[str, str]] | None:
+    """Split `l0: reportData { ... } l1: reportData { ... }` into alias and body pairs.
+
+    Returns None when the query is a single root field, the shape `BaseLoader.load` still sends.
+    """
+    if not query.lstrip().startswith("l0:"):
+        return None
+    slices: list[tuple[str, str]] = []
+    index = 0
+    while index < len(query):
+        while index < len(query) and query[index].isspace():
+            index += 1
+        if index >= len(query):
+            break
+        start = index
+        while index < len(query) and (query[index].isalnum() or query[index] == "_"):
+            index += 1
+        alias = query[start:index]
+        while index < len(query) and query[index].isspace():
+            index += 1
+        index += 1  # the colon
+        while index < len(query) and query[index].isspace():
+            index += 1
+        body_start = index
+        depth = 0
+        started = False
+        while index < len(query):
+            char = query[index]
+            if char == '"':
+                index += 1
+                while index < len(query) and query[index] != '"':
+                    index += 2 if query[index] == "\\" else 1
+                index += 1
+                continue
+            if char == "{":
+                depth += 1
+                started = True
+            elif char == "}":
+                depth -= 1
+            index += 1
+            if started and depth == 0:
+                break
+        slices.append((alias, query[body_start:index]))
+    return slices
+
+
 def game_data_with(*, bosses: typing.Sequence = (), specs: typing.Sequence = (), dungeons: typing.Sequence = ()):
     """Game Data holding just these bosses, specs and dungeons."""
     from lorgs.models.difficulty import RaidDifficulty
