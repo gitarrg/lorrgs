@@ -51,4 +51,5 @@ GAME_VERSION = GameVersion(
     has_comp_modes=False,
     has_talents=True,
     talent_tree_style=TalentTreeStyle.CLASSIC,
+    updates_enabled=True,
 )

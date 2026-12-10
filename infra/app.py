@@ -23,7 +23,7 @@ ENV = cdk.Environment(account="746912274922", region="eu-west-1")
 SCHEDULES = {
     RETAIL.name: RefreshSchedule(hour_offset=0, enabled=True, builds_enabled=True),
     # MISTS.name: RefreshSchedule(hour_offset=1, enabled=False),
-    FOREVER.name: RefreshSchedule(hour_offset=2, enabled=False),
+    FOREVER.name: RefreshSchedule(hour_offset=2, enabled=True),
 }
 
 dotenv.load_dotenv()  # the Lambdas' SECRETS and API_CERTIFICATE_ARN (see infra/stacks.py)
