@@ -1,6 +1,7 @@
 """The Wild King.
 
-Valdrus Blackthorne cycles Wild God forms (30s each), then Wild Form (~190s). Dreamfall, Convoke and Assimilation stay active once cast.
+Valdrus Blackthorne cycles Wild God forms (30s each), then Wild Form (~190s). Dreamfall and Convoke stay active once cast.
+Phase (not added as a spell): Assimilation, from Wild Form until he dies.
 
 Drafted from the casts in the three top kills, e.g. https://www.warcraftlogs.com/reports/GxCpwQB94D8jnatZ?fight=72
 """
@@ -73,13 +74,6 @@ boss.add_cast(
     icon="spell_nature_wispsplode.jpg",
 )
 
-boss.add_buff(
-    spell_id=1269048,
-    name="Assimilation",
-    duration=5,
-    color="rgb(90, 190, 90)",
-    icon="spell_fire_moltenbloodgreen.jpg",
-)
 
 # fears players for 5s
 boss.add_cast(
