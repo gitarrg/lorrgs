@@ -29,7 +29,8 @@ class WowRole(base.StaticModel):
     metric: str = "dps"
     """Default Metric. dps for all. hps for healers."""
 
-    metrics: list[str] = ["dps", "hps", "bossdps"]
+    metrics: list[str] = ["dps"]
+    """Metrics we rank the role's specs by, default first. Healers add dps; off-metrics are barely viewed (#130)."""
 
     playable: bool = True
     """False for pseudo-roles whose specs are spell groups (eg.: Items), not something a player can be."""

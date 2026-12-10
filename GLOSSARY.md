@@ -63,7 +63,7 @@ The hourly job that picks the Spec Rankings to refresh: the ones least recently 
 _Avoid_: scheduler, refresh schedule
 
 **Off-metric**:
-A metric of a spec's role other than its default (e.g. dps for healers, bossdps for dps specs). Refreshed at most once a day, the default metric as often as the budget allows.
+A metric of a spec's role other than its default (only dps for healers). Refreshed at most once a day, the default metric as often as the budget allows.
 
 **Refresh Budget**:
 The Warcraft Logs points the Refresh Planner may spend in one hour: the hourly limit minus a reserve kept for User Reports and manual refreshes.
