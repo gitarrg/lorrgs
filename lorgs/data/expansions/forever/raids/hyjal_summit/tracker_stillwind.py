@@ -1,6 +1,6 @@
 """Tracker Stillwind.
 
-Alternates Frosted and Fiery Armaments every ~46s; enrages ~175s in.
+Phases (not added as spells): alternates Frosted and Fiery Armaments every ~46s; enrages ~175s in.
 
 Drafted from the casts in the three top kills, e.g. https://www.warcraftlogs.com/reports/fRz1QaCHXFAZnV3r?fight=124
 """
@@ -19,23 +19,6 @@ boss = TRACKER_STILLWIND
 ################################################################################
 # Spells
 
-# frost weapon imbue
-boss.add_buff(
-    spell_id=1294274,
-    name="Frosted Armaments",
-    duration=46,
-    color="rgb(100, 180, 240)",
-    icon="spell_shaman_unleashweapon_frost.jpg",
-)
-
-# fire weapon imbue
-boss.add_buff(
-    spell_id=1294270,
-    name="Fiery Armaments",
-    duration=46,
-    color="rgb(240, 120, 40)",
-    icon="spell_shaman_unleashweapon_flame.jpg",
-)
 
 # channeled cone barrage
 boss.add_cast(
@@ -75,13 +58,6 @@ boss.add_cast(
     icon="ability_hunter_barbedshot.jpg",
 )
 
-boss.add_buff(
-    spell_id=1288972,
-    name="Enrage",
-    duration=30,
-    color="rgb(220, 60, 60)",
-    icon="spell_shadow_unholyfrenzy.jpg",
-)
 
 # tank armor -75%
 boss.add_cast(
