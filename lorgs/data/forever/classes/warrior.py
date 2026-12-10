@@ -46,7 +46,7 @@ WARRIOR.add_spell(spell_id=1719, cooldown=1800, duration=15, name="Recklessness"
 WARRIOR.add_spell(spell_id=20230, cooldown=900, duration=15, name="Retaliation", icon="ability_warrior_challange.jpg")
 
 # Reduces the damage taken from all attacks by 60% for 12 sec.
-WARRIOR.add_spell(spell_id=871, cooldown=900, duration=12, name="Shield Wall", icon="ability_warrior_shieldwall.jpg", show=False)
+WARRIOR.add_spell(spell_id=871, cooldown=900, duration=12, name="Shield Wall", icon="ability_warrior_shieldwall.jpg")
 
 # Talents: Fury
 # When activated, increases your Physical damage done by 20% and makes you immune to Fear effects, but increases
@@ -56,4 +56,4 @@ WARRIOR_FURY.add_spell(spell_id=12328, cooldown=180, duration=30, name="Death Wi
 # Talents: Protection
 # When activated, this ability temporarily grants you 30% of your maximum health for 20 sec. After the effect
 # expires, the health is lost.
-WARRIOR_PROTECTION.add_spell(spell_id=12975, cooldown=180, duration=20, name="Last Stand", icon="spell_holy_ashestoashes.jpg", show=False)
+WARRIOR_PROTECTION.add_spell(spell_id=12975, cooldown=180, duration=20, name="Last Stand", icon="spell_holy_ashestoashes.jpg")

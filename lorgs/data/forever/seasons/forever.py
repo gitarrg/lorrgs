@@ -11,6 +11,7 @@ from lorgs.data.expansions.forever import (
     BARROW_DEEPS,
     HYJAL_SUMMIT,
 )
+from lorgs.data.forever.consumables import MAJOR_FRENZY_POTION
 from lorgs.data.forever.dungeons import ALL_DUNGEONS
 from lorgs.models.season import Season
 
@@ -25,4 +26,5 @@ FOREVER_SEASON = Season(
         BARROW_DEEPS,
     ],
     dungeons=ALL_DUNGEONS,
+    consumables=[MAJOR_FRENZY_POTION],
 )
