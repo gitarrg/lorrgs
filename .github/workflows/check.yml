@@ -21,3 +21,4 @@ jobs:
       - run: uv run pytest test
         env:
           PYTHONPATH: "."
+          AWS_DEFAULT_REGION: eu-west-1
