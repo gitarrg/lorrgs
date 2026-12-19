@@ -141,7 +141,7 @@ boss.add_cast(
 
 
 boss.add_cast(
-    spell_id=1290814,
+    spell_id=1290809,
     name="Coiling Ichor",
     duration=12,
     color="rgb(230, 37, 117)",

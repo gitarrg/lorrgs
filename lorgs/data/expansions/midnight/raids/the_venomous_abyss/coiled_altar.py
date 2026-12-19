@@ -96,18 +96,12 @@ boss.add_cast(
 # If Guillotine fails to hit at least 5 players, the axe instead inflicts an Execution.
 
 
-boss.add_cast(
-    spell_id=1283623,
-    name="Widow's Kiss",
-    duration=6,
-    color="rgb(250, 192, 177)",
-    icon="spell_shadow_soothingkiss.jpg",
-)
+# Widow's Kiss (1283623) has no cast in the logs, only its damage: covered by Guillotine.
 # The Axe erupts in a violent plume that scatters a deadly toxin.
 
 
 boss.add_cast(
-    spell_id=1306906,
+    spell_id=1282287,
     name="Venomfang",
     duration=2,
     cooldown=14,
@@ -153,6 +147,7 @@ boss.add_cast(
 boss.add_cast(
     spell_id=1286918,
     name="Eternal Nightfall",
+    event_type="begincast",  # interrupted once the shield breaks: logs have no cast
     duration=15,
     color="rgb(230, 18, 54)",
     icon="spell_shadow_twilight.jpg",
@@ -184,7 +179,7 @@ boss.add_cast(
 
 
 boss.add_cast(
-    spell_id=1286895,
+    spell_id=1310882,
     name="Gloombomb",
     duration=5,
     color="rgb(130, 67, 181)",

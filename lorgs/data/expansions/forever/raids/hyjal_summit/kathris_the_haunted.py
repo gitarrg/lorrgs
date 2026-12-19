@@ -22,6 +22,7 @@ boss = KATHRIS_THE_HAUNTED
 boss.add_cast(
     spell_id=1269546,
     name="Shriek",
+    event_type="begincast",  # logs have no cast
     duration=2,
     color="rgb(220, 60, 60)",
     icon="spell_shadow_deathsembrace.jpg",

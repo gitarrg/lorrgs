@@ -56,8 +56,11 @@ boss.add_cast(
 
 # Intermissions
 boss.add_cast(
-    spell_id=1284635,
+    spell_id=1284588,
     name="Vitriolic Stasis",
+    variations=[
+        1284606,  # the other Sentinel
+    ],
     duration=30,
     color="rgb(230, 41, 120)",
     icon="inv_112_raidtrinkets_blobofswirlingvoid_dark.jpg",
@@ -85,7 +88,7 @@ boss.add_cast(
     show=False,
 )
 boss.add_cast(
-    spell_id=1284471,
+    spell_id=1284483,
     name="Blighted Blood",
     duration=8,
     color="rgb(128, 26, 13)",

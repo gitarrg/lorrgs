@@ -22,6 +22,7 @@ boss = COUNCIL_OF_THORNS
 boss.add_cast(
     spell_id=1280634,
     name="Tranquility",
+    event_type="begincast",  # mostly interrupted: logs rarely have the cast
     duration=10,
     color="rgb(90, 190, 90)",
     icon="spell_nature_tranquility.jpg",
