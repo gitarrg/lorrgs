@@ -2,7 +2,7 @@
 
 Ids are the Warcraft Logs ones (expansion 3001 "Forever"): `{worldData{zone(id:3002){encounters{id name}}}}`.
 Boss order as Warcraft Logs lists them. The game files have no encounters for map 2981 yet,
-so bosses without their own kill-statistic icon use the zone icon.
+so boss icons are Raider.IO's (`lorrgs_assets/images/bosses/`), which the frontend loads when a boss has no `icon`.
 
 Rankings:
     https://forever.warcraftlogs.com/zone/rankings/3002
