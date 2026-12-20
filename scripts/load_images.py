@@ -24,11 +24,11 @@ from PIL import Image
 # IMPORT LOCAL LIBRARIES
 from lorgs import utils
 from lorgs.data import GAME_VERSIONS, talent_trees
+from lorgs.models.raid_boss import RaidBoss
 
 
 if typing.TYPE_CHECKING:
     from lorgs.models.dungeon import Dungeon
-    from lorgs.models.raid_boss import RaidBoss
     from lorgs.models.raid_zone import RaidZone
     from lorgs.models.wow_spell import WowSpell
 
@@ -44,6 +44,9 @@ BUCKET = S3.Bucket(BUCKET_NAME)
 FOLDER = "images/spells/"
 SPECS_FOLDER = "images/specs/"
 LOCAL_SPECS_FOLDER = pathlib.Path(__file__).parent.parent / "lorrgs_assets" / "images" / "specs"
+
+
+LOCAL_BOSSES_FOLDER = pathlib.Path(__file__).parent.parent / "lorrgs_assets" / "images" / "bosses"
 
 
 HERO_TREES_FOLDER = "images/hero_trees/"
@@ -187,7 +190,14 @@ for spell in spells:
     icon = spell.icon
 
     if not icon:
-        print(f"spell: {spell} has no icon.")
+        # bosses without an icon use their local image (`lorrgs_assets/images/bosses/`, synced by the GitHub Action)
+        if (
+            isinstance(spell, RaidBoss)
+            and spell.zone
+            and (LOCAL_BOSSES_FOLDER / spell.zone.name_slug / f"{spell.full_name_slug}.jpg").exists()
+        ):
+            continue
+        print(f"spell: {spell!r} has no icon.")
         continue
 
     # check if already uploaded
@@ -209,6 +219,8 @@ for icon in sorted(get_talent_icons()):
     images.append(icon)
 
 for extra_icon in EXTRA_ICONS:
+    if extra_icon in images:
+        continue
     print(f"uploading: {extra_icon} for Talents")
     upload(extra_icon)
 
