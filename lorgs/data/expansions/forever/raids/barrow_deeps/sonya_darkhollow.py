@@ -12,7 +12,6 @@ SONYA_DARKHOLLOW = RaidBoss(
     id=3490,
     name="Sonya Darkhollow",
     nick="Sonya",
-    icon="achievement_dungeon_vaultofthewardens.jpg",
 )
 boss = SONYA_DARKHOLLOW
 
