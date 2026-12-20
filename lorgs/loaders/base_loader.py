@@ -37,7 +37,7 @@ class BaseLoader:
     def process_query_result(self, query: wcl.Query) -> None:
         """Process the query result, parsed into the root `wcl.Query`."""
 
-    def needs_load(self) -> bool:  # ruff: ignore[no-self-use]
+    def needs_load(self) -> bool:  # ruff: ignore[unused-self]
         """Check if the data needs to be loaded."""
         return True
 

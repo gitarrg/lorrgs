@@ -78,12 +78,12 @@ extend-select = [
 ignore = [
     "zip-without-explicit-strict", # https://docs.astral.sh/ruff/rules/zip-without-explicit-strict/
     "D1",    # Pydocstyle - missing docstring in public module, class, or function
-    "incorrect-blank-line-before-class",  # Pydocstyle - one blank line required before class docstring
-    "multi-line-summary-first-line",  # Pydocstyle - summary line should be immediately after the opening quotes.
-    "multi-line-summary-second-line", # multi-line-summary-second-line
-    "non-imperative-mood",  # Pydocstyle - Checks for docstring first lines that are not in an imperative mood.
+    "incorrect-blank-line-before-class-docstring",  # Pydocstyle - one blank line required before class docstring
+    "multiline-docstring-summary-on-separate-line",  # Pydocstyle - summary line should be immediately after the opening quotes.
+    "multiline-docstring-summary-on-first-line", # multi-line-summary-second-line
+    "non-imperative-docstring-summary",  # Pydocstyle - Checks for docstring first lines that are not in an imperative mood.
     "line-too-long",  # Pycodestyle - line too long
-    "raw-string-in-exception", # Flake8-errmsg - Checks for the use of string literals in exception constructors.
+    "string-literal-in-exception", # Flake8-errmsg - Checks for the use of string literals in exception constructors.
     "boolean-positional-value-in-call", # Flake8-boolean-trap - boolean position value in function call
     "logging-f-string",  # logging-f-string
     "logging-f-string", # https://docs.astral.sh/ruff/rules/logging-f-string/
@@ -94,14 +94,14 @@ ignore = [
     "suspicious-non-cryptographic-random-usage",  # Flake8-bandit - Standard pseudo-random generators are not suitable for security/cryptographic purposes
     "needless-bool",  # simplify boolean expression
     "suppressible-exception",  # suppressible-exception
-    "if-else-block-instead-of-if-exp", # simplify-boolean-expression
+    "if-else-assignment-to-same-variable", # simplify-boolean-expression
     "reimplemented-builtin",  # simplify loop
     "missing-todo-link", # missing link on todo
     "missing-todo-author",
     "missing-todo-colon",
     "missing-todo-description",
     "line-contains-todo",  # FIX002: TODOs are fine, TD rules still check their format
-    "raise-vanilla-args", # Tryceratops - Checks for long exception messages that are not defined in the exception class itself.
+    "raise-exception-with-message", # Tryceratops - Checks for long exception messages that are not defined in the exception class itself.
     "unconventional-import-alias",
     "multiple-leading-hashes-for-block-comment",
 
@@ -123,8 +123,8 @@ ignore = [
 
 "lorrgs_api/routes/**" = [
     # FastAPI handlers declare every path/query param as an argument
-    "too-many-arguments",
-    "too-many-positional-arguments",
+    "too-many-parameters",
+    "too-many-positional-parameters",
 ]
 
 "lorgs/clients/wcl/models/**" = [

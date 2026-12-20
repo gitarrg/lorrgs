@@ -83,6 +83,6 @@ async def plan_spec_rankings(*, dry_run: bool = False) -> tuple[bool, str]:
     return True, message
 
 
-async def main(message: dict[str, str]):  # ruff: ignore[unused-function-argument]  # same interface as the other handlers
+async def main(message: dict[str, str]):  # ruff: ignore[unused-function-parameter]  # same interface as the other handlers
     """The message carries no data: the plan covers every enabled Game Version."""
     return await plan_spec_rankings()

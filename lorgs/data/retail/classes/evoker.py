@@ -50,7 +50,7 @@ class PreservationEvoker(WowSpec):
         casts = self._filter_stasis_release_spells(casts)
         return casts
 
-    def _calculate_stasis_duration(self, casts: list[Cast]) -> list[Cast]:  # ruff: ignore[no-self-use]
+    def _calculate_stasis_duration(self, casts: list[Cast]) -> list[Cast]:  # ruff: ignore[unused-self]
         """Charge then release sets the charge duration. A lone release was charged for the full duration before the pull."""
         charge: Cast | None = None
         prepull: list[Cast] = []
@@ -78,7 +78,7 @@ class PreservationEvoker(WowSpec):
         # no need to sort, prepull is first
         return [*prepull,*casts]
 
-    def _filter_stasis_release_spells(self, casts: list[Cast]) -> list[Cast]:  # ruff: ignore[no-self-use]
+    def _filter_stasis_release_spells(self, casts: list[Cast]) -> list[Cast]:  # ruff: ignore[unused-self]
         """Drop a stored spell cast within a second of Stasis Pop."""
         release_window_ms = 1_000
 

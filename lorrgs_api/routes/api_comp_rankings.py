@@ -25,8 +25,8 @@ async def get_comp_ranking(  # ruff: ignore[complex-structure]
     boss_slug: str,
     # Query Params
     limit: int = 20,
-    roles: typing.Annotated[list[str], fastapi.Query(alias="role")] = [],  # ruff: ignore[mutable-argument-default]
-    specs: typing.Annotated[list[str], fastapi.Query(alias="spec")] = [],  # ruff: ignore[mutable-argument-default]
+    roles: typing.Annotated[list[str], fastapi.Query(alias="role")] = [],  # ruff: ignore[mutable-parameter-default]
+    specs: typing.Annotated[list[str], fastapi.Query(alias="spec")] = [],  # ruff: ignore[mutable-parameter-default]
     killtime_min: int = 0,
     killtime_max: int = 0,
 ) -> CompRanking:

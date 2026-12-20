@@ -106,7 +106,7 @@ async def process_messages(messages: list) -> dict[str, typing.Any]:
             await process_message(message)
         except (TaskValidationError, pydantic.ValidationError):
             logger.warning("Validation error processing message", exc_info=True)
-        except Exception:  # ruff: ignore[blind-except]  # report the message as failed, keep processing the batch
+        except Exception:  # ruff: ignore[catch-exception-or-base-exception]  # report the message as failed, keep processing the batch
             logger.exception("Error processing message")
             failures.append(message.get("MessageId"))
 
@@ -115,7 +115,7 @@ async def process_messages(messages: list) -> dict[str, typing.Any]:
     }
 
 
-def handler(event, context=None) -> None:  # ruff: ignore[unused-function-argument]
+def handler(event, context=None) -> None:  # ruff: ignore[unused-function-parameter]
     """Main Handler called by Lambda."""
     records = event.get("Records") or []
 

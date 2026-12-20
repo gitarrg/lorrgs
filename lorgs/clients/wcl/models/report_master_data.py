@@ -9,7 +9,7 @@ class ReportMasterData(BaseModel):
     """The ReporMastertData object contains information about the log version of a report,
     as well as the actors and abilities used in the report.
 
-    """  # ruff: ignore[missing-blank-line-after-summary]
+    """  # ruff: ignore[incorrect-blank-line-after-docstring-summary]
 
     gameVersion: int = 1
     """The WCL game version of the log (`1` = Retail). Compare `GameVersion.wcl_game_version`."""
