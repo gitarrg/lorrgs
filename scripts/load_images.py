@@ -1,7 +1,7 @@
 #!/usr/bin/env -S PYTHONPATH=. uv run --env-file=.env
-"""Uploads spell icons, talent icons, spec images and hero tree icons to our S3 bucket.
+"""Uploads spell icons, talent icons, spec images, hero tree icons and boss images to our S3 bucket.
 
-Spell and talent icons are fetched from wowhead. Spec and hero tree images are read from `lorrgs_assets/images/`.
+Spell and talent icons are fetched from wowhead. Spec, hero tree and boss images are read from `lorrgs_assets/images/`.
 Only images missing in the bucket are uploaded.
 
 PYTHONPATH=. uv run scripts/load_images.py
@@ -46,6 +46,7 @@ SPECS_FOLDER = "images/specs/"
 LOCAL_SPECS_FOLDER = pathlib.Path(__file__).parent.parent / "lorrgs_assets" / "images" / "specs"
 
 
+BOSSES_FOLDER = "images/bosses/"
 LOCAL_BOSSES_FOLDER = pathlib.Path(__file__).parent.parent / "lorrgs_assets" / "images" / "bosses"
 
 
@@ -167,6 +168,19 @@ def upload_hero_tree_images() -> None:
         upload_image(path.read_bytes(), HERO_TREES_FOLDER, path.name, content_type="image/png")
 
 
+def upload_boss_images() -> None:
+    """Upload the local boss images (`<zone slug>/<boss slug>.jpg`) missing in the S3 bucket."""
+    existing = set(get_images(BOSSES_FOLDER))
+
+    for path in sorted(LOCAL_BOSSES_FOLDER.glob("*/*.jpg")):
+        name = path.relative_to(LOCAL_BOSSES_FOLDER).as_posix()
+        if name in existing:
+            continue
+
+        print(f"uploading: {name}")
+        upload_image(path.read_bytes(), BOSSES_FOLDER, name)
+
+
 ################################################################################
 
 
@@ -190,7 +204,7 @@ for spell in spells:
     icon = spell.icon
 
     if not icon:
-        # bosses without an icon use their local image (`lorrgs_assets/images/bosses/`, synced by the GitHub Action)
+        # bosses without an icon use their local image (`lorrgs_assets/images/bosses/`, see `upload_boss_images`)
         if (
             isinstance(spell, RaidBoss)
             and spell.zone
@@ -230,3 +244,6 @@ upload_spec_images()
 
 # Upload the Hero Tree icons
 upload_hero_tree_images()
+
+# Upload the Boss images
+upload_boss_images()
