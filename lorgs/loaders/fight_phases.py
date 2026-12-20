@@ -98,7 +98,7 @@ class FightPhasesLoader(BaseLoader):
 
         try:
             phases = raid_boss.process_phases(phases, casts or [])
-        except Exception:  # ruff: ignore[blind-except]  # one boss must not fail the load
+        except Exception:  # ruff: ignore[catch-exception-or-base-exception]  # one boss must not fail the load
             logger.exception("Failed to correct phases for fight %s", self.fight.fight_id)
 
         for phase in phases:

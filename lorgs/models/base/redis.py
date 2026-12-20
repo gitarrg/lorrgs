@@ -63,6 +63,6 @@ class RedisModel(base.BaseModel):
         key = self.get_key(**self.model_dump())
         for path, value in kwargs.items():
             if not path.startswith("."):
-                path = f".{path}"  # ruff: ignore[redefined-loop-name]
+                path = f".{path}"  # ruff: ignore[redefined-for-or-with-target]
 
             redis_client.json().set(name=key, path=path, obj=value)

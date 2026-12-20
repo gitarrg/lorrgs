@@ -117,6 +117,6 @@ class WowActor(base.StaticModel):
         """Add multiple events to the actor."""
         self.events.extend(spells)
 
-    def process_casts(self, casts: list[Cast]) -> list[Cast]:  # ruff: ignore[no-self-use]
+    def process_casts(self, casts: list[Cast]) -> list[Cast]:  # ruff: ignore[unused-self]
         """Return this Actor Type's Casts. The default leaves them unchanged."""
         return casts

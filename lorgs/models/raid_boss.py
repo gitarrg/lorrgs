@@ -74,11 +74,11 @@ class RaidBoss(WowActor):
         self.trinkets.append(trinket)
         return trinket
 
-    def process_phases(self, phases: list[Phase], casts: list[Cast]) -> list[Phase]:  # ruff: ignore[no-self-use, unused-method-argument]
+    def process_phases(self, phases: list[Phase], casts: list[Cast]) -> list[Phase]:  # ruff: ignore[unused-self, unused-method-parameter]
         """Return this boss's Phases. The default leaves them unchanged."""
         return phases
 
-    def phase_from_transition(self, transition: wcl.PhaseTransition) -> Phase | None:  # ruff: ignore[no-self-use]
+    def phase_from_transition(self, transition: wcl.PhaseTransition) -> Phase | None:  # ruff: ignore[unused-self]
         """Map a WCL phase transition into a fight Phase.
 
         Returns None if this transition should be skipped.

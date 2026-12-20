@@ -72,7 +72,7 @@ def _run_local(payload: payload_type) -> dict:
     def run() -> None:
         try:
             handler.handler({"Records": [record]})
-        except Exception:  # ruff: ignore[blind-except]
+        except Exception:  # ruff: ignore[catch-exception-or-base-exception]
             logger.exception("local task failed")
 
     _LOCAL_EXECUTOR.submit(run)

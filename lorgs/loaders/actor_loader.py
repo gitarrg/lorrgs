@@ -105,7 +105,7 @@ class ActorLoader(BaseLoader):
         """,
         )
 
-    def extra_report_fields(self) -> str:  # ruff: ignore[no-self-use]
+    def extra_report_fields(self) -> str:  # ruff: ignore[unused-self]
         """More fields inside `report { ... }`, on the same query as the casts."""
         return ""
 
@@ -115,7 +115,7 @@ class ActorLoader(BaseLoader):
     #
     ############################################################################
 
-    def process_events(self, events: list[wcl.ReportEvent]) -> list[wcl.ReportEvent]:  # ruff: ignore[no-self-use]
+    def process_events(self, events: list[wcl.ReportEvent]) -> list[wcl.ReportEvent]:  # ruff: ignore[unused-self]
         """Hook to preprocess the entire list of  Cast/Events.
 
         Args:
@@ -127,7 +127,7 @@ class ActorLoader(BaseLoader):
         """
         return events
 
-    def process_event(self, event: wcl.ReportEvent) -> wcl.ReportEvent:  # ruff: ignore[no-self-use]
+    def process_event(self, event: wcl.ReportEvent) -> wcl.ReportEvent:  # ruff: ignore[unused-self]
         """Hook to preprocess each Cast/Event.
 
         Args:
@@ -159,7 +159,7 @@ class ActorLoader(BaseLoader):
         # Process Casts
         self.actor.casts = []
         for cast_data in casts_data:
-            cast_data = self.process_event(cast_data)  # ruff: ignore[redefined-loop-name]
+            cast_data = self.process_event(cast_data)  # ruff: ignore[redefined-for-or-with-target]
 
             # Some Types (eg.: Buffs) are tracked based on the target.
             # eg.: PowerInfusion shows on the Target, not the Priest.

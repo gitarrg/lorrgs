@@ -71,7 +71,7 @@ async def load_fight(
     """
     try:
         await _load_steps(plan, game_data, client)
-    except Exception as error:  # ruff: ignore[blind-except]  # one Fight must not fail the others
+    except Exception as error:  # ruff: ignore[catch-exception-or-base-exception]  # one Fight must not fail the others
         logger.exception("Failed to load fight %s", plan.fight.fight_id)
         return FightFailure(fight=plan.fight, error=error)
     return None

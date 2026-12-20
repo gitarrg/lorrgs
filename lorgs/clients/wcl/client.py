@@ -129,7 +129,7 @@ class BaseClient:
     async def ensure_auth(self) -> None:
         """Ensure the Client is authenticated prior making any Requests."""
 
-    async def refresh_auth(self, rejected_headers: dict[str, typing.Any]) -> bool:  # ruff: ignore[no-self-use, unused-method-argument]
+    async def refresh_auth(self, rejected_headers: dict[str, typing.Any]) -> bool:  # ruff: ignore[unused-self, unused-method-parameter]
         """Get new credentials after `rejected_headers` got a 401. Return whether a retry makes sense."""
         return False
 

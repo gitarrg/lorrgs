@@ -23,7 +23,7 @@ class LocalBundling:
     def __init__(self, build: typing.Callable[[pathlib.Path], None]) -> None:
         self.build = build
 
-    def try_bundle(self, output_dir: str, options: cdk.BundlingOptions) -> bool:  # ruff: ignore[unused-method-argument]
+    def try_bundle(self, output_dir: str, options: cdk.BundlingOptions) -> bool:  # ruff: ignore[unused-method-parameter]
         self.build(pathlib.Path(output_dir))
         return True
 
